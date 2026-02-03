@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ULTRA PORTFOLIO | Abdul Malik Lakho</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="mega-nav">
+        <!-- Copy navigation from index.html -->
+    </nav>
+
+    <!-- Portfolio Hero -->
+    <section class="portfolio-hero">
+        <h1>PORTFOLIO <span class="text-gradient">MASTERPIECES</span></h1>
+        <p>Showcasing elite projects with precision engineering</p>
+        
+        <!-- Filters -->
+        <div class="portfolio-filters">
+            <button class="filter-btn active" data-filter="all">ALL</button>
+            <button class="filter-btn" data-filter="web">WEB</button>
+            <button class="filter-btn" data-filter="app">APPS</button>
+            <button class="filter-btn" data-filter="data">DATA</button>
+            <button class="filter-btn" data-filter="ecom">E-COMMERCE</button>
+        </div>
+    </section>
+
+    <!-- Portfolio Grid -->
+    <section class="portfolio-grid">
+        <!-- Projects will be loaded from projects.json -->
+        <div class="loading-spinner">
+            <i class="fas fa-sync fa-spin"></i>
+            <p>Loading premium projects...</p>
+        </div>
+    </section>
+
+    <!-- Project Modal -->
+    <div class="project-modal">
+        <div class="modal-content">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal-body">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Portfolio Stats -->
+    <section class="portfolio-stats">
+        <div class="stat">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Projects Completed</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Client Satisfaction</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">24h</div>
+            <div class="stat-label">Avg. Response Time</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">5.0</div>
+            <div class="stat-label">Star Rating</div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        // Load projects from JSON
+        fetch('projects.json')
+            .then(response => response.json())
+            .then(data => {
+                const grid = document.querySelector('.portfolio-grid');
+                grid.innerHTML = '';
+                
+                data.projects.forEach(project => {
+                    const projectCard = `
+                        <div class="portfolio-card" data-category="${project.category.toLowerCase()}">
+                            <div class="card-image">
+                                <img src="${project.image}" alt="${project.title}" loading="lazy">
+                                <div class="card-overlay">
+                                    <button class="view-project" data-id="${project.id}">
+                                        <i class="fas fa-eye"></i> VIEW DETAILS
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <h3>${project.title}</h3>
+                                <p>${project.description}</p>
+                                <div class="card-tech">
+                                    ${project.technologies.map(tech => `<span>${tech}</span>`).join('')}
+                                </div>
+                                <div class="card-rating">
+                                    ${'<i class="fas fa-star"></i>'.repeat(project.rating)}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    grid.innerHTML += projectCard;
+                });
+            });
+    </script>
+</body>
+</html>
